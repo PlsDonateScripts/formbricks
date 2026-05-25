@@ -116,7 +116,11 @@ export const ResponseTagsWrapper: React.FC<ResponseTagsWrapperProps> = ({
     ]);
 
     try {
-      await createTagToResponseAction({ responseId, tagId });
+      const res = await createTagToResponseAction({ responseId, tagId });
+      if (!res?.data) {
+        const errorMessage = getFormattedErrorMessage(res);
+        throw new Error(errorMessage);
+      }
       updateFetchedResponses();
       setSearchValue("");
       setOpen(false);
